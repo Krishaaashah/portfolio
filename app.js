@@ -182,9 +182,10 @@ $('#tour-prev').addEventListener('click',()=>{if(tourIndex>0)goTour(tourIndex-1)
 $('#tour-next').addEventListener('click',()=>{if(tourIndex===stops.length-1)stopTour();else if(tourIndex>=0)goTour(tourIndex+1)});
 $('#tour-stop').addEventListener('click',()=>{stopTour();say('Tour ended. Feel free to wander.')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dialog.open){closeCat();(document.body.classList.contains('shore-visible')?$('#shore-cat'):cat).focus()}});
+function isGreeting(q){return /^(hi|hey|hello|hiya|good morning|good evening)[\s,!.]*(whisker)?[\s,!.]*$/i.test(q.trim())}
 function localAnswer(q){
  const s=q.toLowerCase();
- if(/^(hi|hey|hello|hiya|good morning|good evening)[\s,!.]*(whisker)?[\s,!.]*$/.test(s))return ['Hello! I’m Whisker. Ask me about Krisha’s projects, research or skills.','#home'];
+ if(isGreeting(q))return ['Hello! I’m Whisker. Ask me about Krisha’s projects, research or skills.',null];
  const aliases=[[/uniresolve|hackathon|union bank|complaint|award/,'uniresolve'],[/niti|saathi|gig worker|informal worker/,'niti'],[/wealthwise|retirement|pension/,'wealthwise'],[/credit card|fraud detection|fraud project/,'fraud']];
  for(const [re,id] of aliases)if(re.test(s)){const p=D.projects.find(x=>x.id===id);return [p.name+' · Portfolio note — “'+p.summary+' '+p.detail+'”',p.url]}
  const matches=[
@@ -197,6 +198,7 @@ function localAnswer(q){
 if(location.protocol==='http:'||location.protocol==='https:')fetch('/api/status').then(r=>r.ok?r.json():null).then(s=>{online=!!(s&&s.ai);$('#chat-mode').textContent=online?'AI chat':'Portfolio Q&A'}).catch(()=>{});
 $('#chat-form').addEventListener('submit',async e=>{
  e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q||busy)return;input.value='';say(q,true);busy=true;
+ if(isGreeting(q)){const [answer,source]=localAnswer(q);say(answer,false,source);remember(q,answer);busy=false;return}
  if(online){
   const pending=document.createElement('div');pending.className='bubble thinking';pending.textContent='Whisker is thinking…';log.appendChild(pending);log.scrollTop=log.scrollHeight;
   try{

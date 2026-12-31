@@ -36,7 +36,7 @@ function chatErrorCode(error){
  return 'connection';
 }
 async function geminiRequest(url,options,request){
- const deadline=Date.now()+23000;
+ const deadline=Date.now()+15000;
  for(let attempt=0;attempt<2;attempt++){
   const remaining=deadline-Date.now();
   if(remaining<500)throw new ChatError('timeout');
@@ -61,7 +61,7 @@ async function geminiRequest(url,options,request){
 async function answerChat(input,request=fetch){
  const {question,history}=input;
  if(process.env.GEMINI_API_KEY){
-  const model=process.env.GEMINI_MODEL||'gemini-3.6-flash';
+  const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
   if(!/^[a-zA-Z0-9._-]+$/.test(model))throw Error('Invalid model configuration');
   const contents=[];
   for(const m of [...history,{role:'user',content:question}]){
@@ -74,8 +74,8 @@ async function answerChat(input,request=fetch){
   const r=await geminiRequest('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
    body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents,generationConfig:{
-    maxOutputTokens:2048,responseMimeType:'application/json',
-    ...(/^gemini-[34]/.test(model)?{thinkingConfig:{thinkingLevel:'LOW'}}:{}),
+    maxOutputTokens:1024,responseMimeType:'application/json',
+    ...(/^gemini-3\.5-flash-lite$/.test(model)?{thinkingConfig:{thinkingLevel:'MINIMAL'}}:/^gemini-[34]/.test(model)?{thinkingConfig:{thinkingLevel:'LOW'}}:{}),
     responseSchema:{type:'OBJECT',properties:{answer:{type:'STRING'},sourceId:{type:'STRING'}},required:['answer','sourceId']}
    }})
   },request);
