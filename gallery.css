@@ -1,0 +1,166 @@
+/* Standing figure on the shore */
+.shore-companions{
+ width:min(16vw,26svh);height:auto;aspect-ratio:260/420;
+ right:11%;bottom:7%;
+}
+.krisha-portrait{width:100%;height:auto}
+.shore-cat{left:-35%;width:43%;bottom:2%}
+@media(max-width:850px){
+ .shore-companions{width:min(21vw,25svh);right:8%;bottom:7%}
+}
+@media(max-width:620px){
+ .shore-companions{width:min(27vw,25svh);right:4%;bottom:6%}
+ .shore-cat{left:-34%;width:45%;bottom:2%}
+}
+
+/* Neoclassical gallery facade */
+.museum{
+ background:radial-gradient(ellipse at 50% 0%,#fff4dc 0%,#ebd7af 54%,#d6bd90 100%);
+}
+.museum h2{text-align:center;margin-bottom:clamp(24px,3vw,42px)}
+.museum-architecture{
+ position:relative;filter:drop-shadow(0 9px 9px #684b322d);
+}
+.museum-roof{display:block;width:100%;height:clamp(45px,8vw,105px)}
+.museum .bookcases{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+ padding:12px 18px 0;
+ border-left:9px solid #ad8959;border-right:9px solid #ad8959;
+ background:
+  repeating-linear-gradient(0deg,transparent 0 31px,#a5825330 32px 33px,transparent 34px 63px),
+  linear-gradient(90deg,#cfb17f,#e7d2a7 14%,#e8d2a5 85%,#c6a476);
+}
+.museum .bookcase{
+ position:relative;display:flex;flex-direction:column;align-items:center;
+ padding:13px 12px 12px;min-width:0;border:0;border-radius:0;
+ background:linear-gradient(90deg,#ac8858 0 5%,#d7bd8c 5% 9%,transparent 9% 91%,#c5a575 91% 95%,#a78355 95%);
+ box-shadow:none;
+}
+.museum .bookcase:before{
+ content:"";position:absolute;top:7px;left:2%;right:2%;height:8px;border-radius:1px;
+ border:1px solid #a17b4b;background:linear-gradient(#f1dcb0,#b89561);
+}
+.museum .bookcase[aria-pressed=true]{box-shadow:none}
+.gallery-arch{
+ position:relative;display:grid;place-items:center;overflow:hidden;
+ width:91%;aspect-ratio: .98;min-height:0;margin-top:8px;
+ border:clamp(4px,.65vw,9px) solid #c7a26c;
+ border-radius:50% 50% 3px 3px / 42% 42% 3px 3px;
+ background:
+  repeating-linear-gradient(115deg,#fff0cc08 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 50% 36%,#835247 0%,#623b37 48%,#412d2c 100%);
+ box-shadow:inset 0 5px 13px #2c201e9c,0 1px 0 #f4dfb2,0 -2px 0 #9d7848;
+}
+.gallery-arch:after{
+ content:"";position:absolute;left:8%;right:8%;bottom:9%;height:1px;
+ background:#e6c38975;
+}
+.gallery-arch svg{width:87%;height:auto;filter:drop-shadow(2px 4px 3px #25191270)}
+.museum .plaque{
+ margin:10px auto 0;width:90%;font-size:clamp(15px,1.65vw,25px);
+ background:linear-gradient(#efd59b,#c29a5b 62%,#b18445);
+}
+.museum .bookcase[aria-pressed=true] .gallery-arch{
+ border-color:#e9c67f;box-shadow:inset 0 5px 13px #2c201e9c,0 0 0 2px #967244;
+}
+.museum-plinth{
+ height:clamp(13px,2vw,26px);border:1px solid #a17b4b;
+ background:linear-gradient(#f0d9ac 0 25%,#b28e59 26% 43%,#dec18d 44% 68%,#aa8453 69% 82%,#e4c895 83%);
+}
+.museum .niche{
+ margin-top:clamp(24px,3vw,40px);padding:clamp(10px,1.5vw,20px);
+ border:1px solid #9d7749;background:linear-gradient(135deg,#c5a16c,#e2c695 40%,#ba9560);
+ box-shadow:inset 0 2px 2px #f2d7a5,0 5px 0 #a98756,0 12px 20px #6c50322b;
+}
+.museum .niche-inner{
+ border:1px solid #b2915e;background:linear-gradient(115deg,#fbefd2,#e9d5a9);
+ box-shadow:inset 0 0 0 4px #efdfb9,inset 0 0 0 5px #c5a674;
+}
+.museum .niche-art>svg{display:block;max-height:185px;width:100%;filter:drop-shadow(2px 4px 3px #6e4a2d35)}
+
+/* Framed engraved plates in the project gallery */
+.projects{
+ background:
+  repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 22px),
+  radial-gradient(ellipse at 50% 0%,#41635c,#253f3f 65%,#1c3437);
+}
+.projects h2{color:#f7e8c7}
+.projects .hunt-controls #bug-count{color:#e7c991;border:1px solid #b99b675e;border-radius:20px;padding:5px 12px}
+.projects .project-grid{gap:clamp(18px,2vw,30px)}
+.projects .project-card{
+ background:#f4e6c9;border:1px solid #9e7849;border-radius:5px;overflow:hidden;
+ box-shadow:0 5px 0 #87623d,0 8px 0 #59462f,0 14px 22px #11252750;
+}
+.projects .poster{
+ margin:8px 8px 0;border:4px ridge #b4925b;aspect-ratio:2.08;
+ background:#d7b784;overflow:hidden;
+}
+.projects .poster>svg{display:block;width:100%;height:100%}
+.projects .project-body{
+ padding:16px 20px 19px;
+ background:linear-gradient(100deg,#f6e9d0,#ead6af);
+}
+.projects .project-body h3{color:#3d3931}
+.projects .project-body p{color:#5d5b4c}
+.projects .project-links{border-top:1px solid #bd9b665c;padding-top:10px}
+.projects .panel-action,.projects .project-more summary{color:#355e54}
+.projects .poster-bug{
+ translate:-50% -50%;width:38px;height:38px;z-index:4;
+ border:1px solid #ffe4a5;background:#65412e;
+ animation:gallery-bug 5s linear both;
+}
+.projects .poster-bug:after{
+ content:"";position:absolute;left:5px;right:5px;bottom:3px;height:2px;
+ background:#f5ce7d;transform-origin:left;
+ animation:bug-time 5s linear forwards;
+}
+@keyframes gallery-bug{
+ 0%{opacity:0;transform:scale(.4)}
+ 5%,92%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(.65)}
+}
+@keyframes bug-time{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){
+ .projects .poster-bug{animation:none!important}
+ .projects .poster-bug:after{animation:none}
+}
+
+/* Compass rose at the center of the skill map */
+.map-emblem{width:43%;height:auto;display:block}
+.map-center{gap:2px}
+@media(max-width:620px){
+ .museum .bookcases{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 8px 0}
+ .museum .bookcase{padding:10px 8px 9px}
+ .gallery-arch{aspect-ratio:1.13}
+ .museum-roof{height:48px}
+ .projects .poster-bug{width:34px;height:34px}
+ .map-emblem{width:41%}
+}
+
+/* The live 3D figure and Whisker stand on the same patch of sand. */
+.shore-companions{
+ width:min(20vw,34svh);aspect-ratio: .59;right:10%;bottom:6.5%;
+}
+.shore-companions:before{
+ display:block;left:16%;right:13%;bottom:2%;height:2.7%;
+ background:#65473675;filter:blur(4px);
+}
+.krisha-model{position:relative;display:block;width:100%;height:100%}
+.krisha-portrait[hidden]{display:none}
+.shore-cat{left:-28%;width:39%;bottom:2%}
+@media(max-width:850px){
+ .shore-companions{width:min(25vw,32svh);right:7%;bottom:6.5%}
+}
+@media(max-width:620px){
+ .shore-companions{width:min(34vw,30svh);right:4%;bottom:6.5%}
+ .shore-cat{left:-29%;width:40%}
+}
+.whisker-model{display:block;width:100%;aspect-ratio:1.15;height:auto}
+.whisker-fallback[hidden],.whisker-model[hidden]{display:none!important}
+.shore-cat .whisker-model{filter:drop-shadow(1px 3px 2px #61463965)}
+.cat-button .whisker-model,.cat-button .whisker-fallback{
+ width:56px;height:56px;aspect-ratio:1;image-rendering:auto;
+}
+.shore-cat{left:-45%;width:57%;bottom:1%}
+.cat-button{width:66px;height:66px}
+@media(max-width:620px){.shore-cat{left:-42%;width:53%}}

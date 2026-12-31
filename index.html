@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a9414d">
+<meta name="description" content="Krisha Shah's AI research, projects and portfolio.">
+<title>Krisha Shah</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shore.css">
+<link rel="stylesheet" href="gallery.css">
+<script src="data.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="avatar-3d.js" defer></script>
+<script src="whisker-3d.js" defer></script>
+<script src="gallery-art.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#museum">Skip to museum</a>
+<header class="topbar">
+ <a class="home-mark" href="#home" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24 15 37 20 24 24 20 37 16 24 3 20 16 16Z" fill="currentColor"/><circle cx="20" cy="20" r="5" fill="#f5d7a9"/></svg></a>
+ <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+ <nav id="navigation" aria-label="Main navigation">
+  <a href="#museum">Museum</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Connect</a>
+  <a class="resume" href="assets/Krisha_Shah_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+ </nav>
+</header>
+<main>
+<section id="home" class="hero" aria-label="Welcome">
+ <canvas id="beach" aria-hidden="true"></canvas>
+ <div class="hero-title">
+  <p class="intro">Hi, I’m</p>
+  <h1>Krisha Shah</h1>
+  <div class="reflection" aria-hidden="true"><span>Krisha Shah</span></div>
+ </div>
+ <div class="hero-info">
+  <p>AI Engineer <span>·</span> Pune, India</p>
+ </div>
+ <div class="shore-companions">
+  <img class="krisha-portrait" src="assets/krisha-standing.svg" alt="Illustration of Krisha standing on the shore">
+  <button class="shore-cat" id="shore-cat" aria-label="Ask Whisker, the cat beside Krisha"><img class="whisker-fallback" src="assets/whisker-illustration.svg" alt=""><span>Whisker</span></button>
+ </div>
+</section>
+<section id="museum" class="section museum">
+ <div class="container">
+  <h2>Hall of Fame</h2>
+  <div class="museum-architecture">
+   <svg class="museum-roof" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 58 500 3 1000 58V78H0Z" fill="#d0af79" stroke="#876744" stroke-width="2"/>
+    <path d="M25 57 500 10 975 57Z" fill="#eddbb3" stroke="#ad8956" stroke-width="2"/>
+    <path d="M45 54 500 17 955 54Z" fill="#dfc79c"/>
+    <path d="M0 58H1000V68H0Z" fill="#f0dbad" stroke="#a17b48" stroke-width="2"/>
+    <path d="M0 70H1000V81H0Z" fill="#b18d58"/>
+    <path d="M0 83H1000V98H0Z" fill="#e4c999" stroke="#a17b48" stroke-width="2"/>
+    <g transform="translate(500 40)"><circle r="18" fill="#a47b42" stroke="#f4ddaa" stroke-width="3"/><path d="M0-13 3-3 13 0 3 3 0 13-3 3-13 0-3-3Z" fill="#f5deaa"/></g>
+   </svg>
+   <div id="exhibit-tabs" class="bookcases" role="group" aria-label="Hall of Fame exhibits"></div>
+   <div class="museum-plinth" aria-hidden="true"></div>
+  </div>
+  <div class="niche" id="exhibit-panel" aria-live="polite"></div>
+ </div>
+</section>
+<section id="projects" class="section projects">
+ <div class="container">
+  <div class="section-heading"><h2>Project Gallery</h2><div class="hunt-controls"><span id="bug-count" role="status">Bugs found · 0</span></div></div>
+  <div id="project-grid" class="project-grid"></div>
+ </div>
+</section>
+<section id="skills" class="section skills">
+ <div class="container">
+  <div class="section-heading"><h2>Knowledge graph</h2><button class="quiet-button" id="graph-reset">Show all</button></div>
+  <div class="skill-map" id="skill-map">
+   <svg class="map-wires" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="map-center"><svg class="map-emblem" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="none" stroke="#e2bc76" stroke-width="1.5"/><circle cx="40" cy="40" r="29" fill="none" stroke="#e2bc76" stroke-width=".8" stroke-dasharray="2 3"/><path d="M40 8 46 33 72 40 46 46 40 72 34 46 8 40 34 34Z" fill="#edce89"/><path d="M40 8 40 40 46 33ZM72 40 40 40 46 46ZM40 72 40 40 34 46ZM8 40 40 40 34 34Z" fill="#ae8148"/><circle cx="40" cy="40" r="5" fill="#f8e0a5"/></svg><strong>Krisha Shah</strong><small>AI Engineer</small></div>
+   <div id="map-categories"></div>
+  </div>
+  <div class="graph-rule" aria-hidden="true"></div>
+  <dialog id="graph-detail" class="skill-dialog" aria-labelledby="skill-dialog-title"><button class="skill-close" aria-label="Close skills">×</button><h3 id="skill-dialog-title"></h3><div class="skill-chips"></div></dialog>
+ </div>
+</section>
+<section id="certifications" class="section certificates">
+ <div class="container"><h2>Certifications</h2><div id="folder-grid" class="folder-grid"></div></div>
+</section>
+<section id="contact" class="section contact">
+ <div class="container contact-inner"><div><h2>Connect</h2><a class="button primary" href="mailto:krisha22102005@gmail.com">Email Krisha ↗</a></div>
+ <div class="social-list"><a href="mailto:krisha22102005@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/krisha-shahhh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Krishaaashah" target="_blank" rel="noopener">GitHub ↗</a><a href="https://leetcode.com/u/Krisha_shahh/" target="_blank" rel="noopener">LeetCode ↗</a><a href="https://medium.com/@krisha22102005" target="_blank" rel="noopener">Medium ↗</a></div></div>
+</section>
+</main>
+<footer><div class="container"><span>© Krisha Shah</span><a href="#home">Back to top ↑</a></div></footer>
+<div id="whisker-widget" class="whisker-widget">
+ <div id="whisker-panel" class="chat-panel" hidden>
+  <div class="chat-header"><strong>Whisker</strong><button id="close-chat" aria-label="Close Whisker">×</button></div>
+  <div id="tour-controls" class="tour-controls" hidden><span id="tour-progress"></span><div><button id="tour-prev">←</button><button id="tour-next">Next →</button><button id="tour-stop">End</button></div></div>
+  <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+  <form id="chat-form"><label class="sr-only" for="chat-input">Ask Whisker</label><input id="chat-input" placeholder="Ask Whisker…" maxlength="500" required><button type="submit" aria-label="Send question">➜</button></form>
+  <div class="chat-footer"><button id="tour-button">Start tour</button><span id="chat-mode">Portfolio Q&A</span></div>
+ </div>
+ <button id="cat-button" class="cat-button" aria-expanded="false" aria-controls="whisker-panel" aria-label="Open Whisker"><img class="whisker-fallback" src="assets/whisker-illustration.svg" alt=""></button>
+</div>
+<dialog id="image-dialog"><button id="close-image" aria-label="Close image">×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
+<noscript><p>Enable JavaScript to explore the shelves and interactive sections.</p></noscript>
+</body></html>

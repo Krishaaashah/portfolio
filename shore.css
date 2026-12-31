@@ -1,0 +1,120 @@
+/* Shore composition */
+.hero{min-height:480px;background:#a76265}
+.hero canvas#beach{image-rendering:auto}
+.hero-title{
+ left:6%;bottom:55.8%;font-family:"Segoe UI Black","Arial Black",Arial,sans-serif;
+ font-size:min(12vw,24svh);line-height:.95;letter-spacing:-.068em;
+}
+.hero-title .intro{font:700 .24em/1 var(--sans);letter-spacing:-.04em;bottom:calc(100% + .55em);left:.06em}
+.hero-title h1{
+ position:relative;color:#ffe4b6;
+ text-shadow:.006em .008em #edb978,.012em .016em #d99a5c,.018em .024em #c4874c,.024em .032em #ad6f3e,.030em .040em #945833,.036em .048em #79482f,.042em .056em #673d30,.05em .07em .04em #542e3870;
+}
+.reflection{top:calc(100% + .04em);height:.32em;opacity:.38;mask-image:linear-gradient(#000,transparent)}
+.reflection span{line-height:.95;transform-origin:top left;transform:translate(.05em,.35em) scaleY(-.36) skewX(-12deg);color:#f9d6a1;text-shadow:none}
+.hero-info{top:52%;left:6%}
+.hero-info p{font-size:clamp(20px,2.1vw,34px);text-shadow:0 1px 3px #215b60}
+.shore-companions{position:absolute;z-index:3;right:8%;bottom:7%;height:min(42svh,27vw);aspect-ratio:260/390;pointer-events:none}
+.shore-companions:before{content:"";position:absolute;left:16%;right:16%;bottom:1%;height:4%;border-radius:50%;background:#67483b65;filter:blur(5px)}
+.krisha-portrait{position:relative;display:block;height:100%;width:100%;object-fit:contain;filter:drop-shadow(2px 3px 2px #744c3b35)}
+.shore-cat{pointer-events:auto;position:absolute;left:-47%;bottom:1%;width:49%;padding:0;border:0;background:transparent;display:grid;justify-items:center;gap:0}
+.shore-cat img{display:block;width:100%;filter:drop-shadow(1px 3px 2px #61463965)}
+.shore-cat span{font:700 clamp(10px,.9vw,13px)/1 var(--sans);color:#443340;background:#f8dfb8d9;border:1px solid #b58f67;border-radius:14px;padding:3px 8px;opacity:0;transition:opacity .15s}
+.shore-cat:hover span,.shore-cat:focus-visible span{opacity:1}
+.shore-visible .cat-button{display:none}
+/* A résumé map with a single center and five readable branches. */
+.skill-map{height:clamp(420px,40vw,520px);position:relative;border:1px solid #c6b897;border-radius:18px;background:radial-gradient(ellipse at center,#d5e5d6 0%,#f2ead8 52%,#e9dfc9 100%);overflow:hidden}
+.skill-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#6d887b38 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.map-wires,#map-categories{position:absolute;inset:0;width:100%;height:100%}
+.map-wires{pointer-events:none}
+.map-wires path{fill:none;stroke:#8ba99a;stroke-width:2;vector-effect:non-scaling-stroke}
+.map-wires path.selected-wire{stroke:#26756b;stroke-width:3}
+.map-center,.map-category{position:absolute;transform:translate(-50%,-50%)}
+.map-center{left:50%;top:50%;width:19%;min-width:100px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #b59560;border-radius:50%;background:linear-gradient(145deg,#315e60,#193d49);color:#fff0d5;box-shadow:0 0 0 6px #d7bf8b88,0 8px 18px #3c554d38;text-align:center}
+.map-monogram{font:700 clamp(23px,3.4vw,52px)/1 var(--serif);color:#efca8b;letter-spacing:-.07em}
+.map-center strong{font:700 clamp(11px,1.5vw,23px)/1.15 var(--serif)}
+.map-center small{font-size:clamp(9px,1vw,14px);color:#d8e4d1}
+.map-category{left:var(--x);top:var(--y);width:31%;min-height:65px;padding:10px 12px;text-align:left;border:1px solid #abbaa4;border-radius:10px;background:#faf2e0;box-shadow:0 3px 0 #c6c6ab,0 6px 13px #52604817;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.map-category strong{font:700 clamp(15px,1.65vw,25px)/1.1 var(--serif);letter-spacing:-.035em}
+.map-category span{font-size:clamp(11px,1.15vw,16px);line-height:1.25;color:#50655d}
+.map-category[aria-pressed=true]{background:#deeadb;border-color:#37766a;box-shadow:0 3px 0 #709582,0 0 0 2px #37766a55}
+.skill-detail{margin-top:15px;padding:18px 20px;background:#f5eddb;border:1px solid #d2c2a4;border-radius:12px}
+.skill-detail h3{font-size:24px;margin-bottom:12px}
+.skill-detail p{margin:0;color:var(--muted)}
+.skill-chips{display:flex;gap:8px;flex-wrap:wrap}
+.skill-chips button{padding:6px 12px;border:1px solid #a7b9a6;background:#fbf4e4;border-radius:20px;font-weight:650;font-size:14px}
+.skill-chips button[aria-pressed=true]{background:#286f66;color:white;border-color:#286f66}
+.skill-detail .skill-note{margin-top:10px;font-size:14px}
+@media(max-width:850px){
+ .hero-title{font-size:min(12vw,23svh)}
+ .shore-companions{right:7%;height:min(37svh,32vw)}
+}
+@media(max-width:620px){
+ .hero{min-height:480px}
+ .hero-title{left:5%;bottom:55.8%;font-size:14.5vw}
+ .hero-title h1{text-shadow:.01em .012em #edb978,.025em .03em #c4874c,.04em .05em #945833,.05em .065em #673d30}
+ .hero-title .intro{font-size:.26em}
+ .hero-info{left:5%;top:51%;max-width:53%}
+ .hero-info p{font-size:18px;margin-bottom:10px}
+ .shore-companions{right:3%;bottom:7%;height:min(33svh,47vw)}
+ .shore-cat{left:-48%;width:50%}
+ .skill-map{height:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:15px}
+ .map-center{position:relative;left:auto;top:auto;transform:none;width:110px;height:110px;flex:none}
+ .map-wires{display:none}
+ #map-categories{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .map-category{position:relative;left:auto;top:auto;transform:none;width:auto;min-height:67px;padding:8px}
+ .map-category strong{font-size:16px}
+ .map-category span{font-size:11px}
+ .map-category:last-child{grid-column:span 2}
+ .skill-detail{padding:14px}
+}
+/* Project bugs appear automatically and return after each catch. */
+.poster-bug{
+ width:36px;height:36px;border-radius:50%;padding:6px;
+ background:#76502e;border:1px solid #ffe0a6;
+ box-shadow:0 3px 7px #172b3060;transform-origin:center;
+ animation:bug-arrive .32s cubic-bezier(.2,.8,.3,1.4) both;
+}
+.poster-bug svg{width:21px;height:21px}
+.poster-bug.caught{pointer-events:none;animation:bug-caught .22s ease forwards}
+@keyframes bug-arrive{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bug-caught{to{transform:scale(1.5);opacity:0}}
+.hunt-controls #bug-count{font-size:15px;font-weight:700;color:var(--teal)}
+/* The portrait anchors the graph. Skill lists open over the page. */
+.map-center{width:clamp(112px,17%,205px);min-width:0;gap:2px}
+.map-portrait{
+ width:42%;aspect-ratio:1;border-radius:50%;border:2px solid #e0bb78;
+ background:#d9ad82 url("assets/krisha-illustration.svg") 50% 11% / 235% auto no-repeat;
+ box-shadow:0 2px 5px #142d3650;margin-bottom:3px;
+}
+.map-center strong{font-size:clamp(12px,1.35vw,22px)}
+.graph-rule{height:1px;background:var(--line);margin-top:18px}
+.skill-dialog{width:min(480px,90vw);padding:25px;border-radius:14px}
+.skill-dialog h3{font-size:26px;margin:0 30px 16px 0}
+.skill-dialog .skill-close{position:absolute;right:12px;top:9px;border:0;background:transparent;font-size:26px;line-height:1.2}
+.skill-chips span{padding:6px 12px;border:1px solid #a7b9a6;background:#fbf4e4;border-radius:20px;font-weight:650;font-size:14px}
+@media(max-width:620px){
+ .map-center{width:110px;height:110px}
+ .map-center strong{font-size:12px}
+ .map-center small{font-size:9px}
+ .poster-bug{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.poster-bug{animation:none!important}.poster-bug.caught{opacity:0}}
+/* Seated portrait and Whisker share the same patch of sand. */
+.shore-companions{
+ width:min(33vw,48svh);height:auto;aspect-ratio:400/340;
+ right:6%;bottom:5%;
+}
+.shore-companions:before{display:none}
+.krisha-portrait{height:auto;width:100%;filter:none}
+.shore-cat{left:-3%;bottom:5%;width:23%}
+.map-portrait{
+ background:#d9ad82 url("assets/krisha-seated.svg") 50% 12% / 320% auto no-repeat;
+}
+@media(max-width:850px){
+ .shore-companions{width:min(37vw,43svh);right:5%;bottom:6%}
+}
+@media(max-width:620px){
+ .shore-companions{width:min(48vw,35svh);right:2%;bottom:6%}
+ .shore-cat{left:-4%;width:24%;bottom:5%}
+}

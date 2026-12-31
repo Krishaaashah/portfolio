@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340">
+<defs>
+ <radialGradient id="ground"><stop stop-color="#79503b" stop-opacity=".43"/><stop offset="1" stop-color="#79503b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#211f29"/><stop offset=".26" stop-color="#42343a"/><stop offset=".5" stop-color="#28252e"/><stop offset=".78" stop-color="#191e28"/><stop offset="1" stop-color="#362a32"/></linearGradient>
+ <linearGradient id="strand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67504b" stop-opacity=".2"/><stop offset=".43" stop-color="#8a6655" stop-opacity=".75"/><stop offset="1" stop-color="#4b3737" stop-opacity=".12"/></linearGradient>
+ <radialGradient id="blush"><stop stop-color="#d48a70" stop-opacity=".55"/><stop offset="1" stop-color="#d48a70" stop-opacity="0"/></radialGradient>
+ <radialGradient id="face" cx=".34" cy=".3" r=".85"><stop stop-color="#e5ab80"/><stop offset=".43" stop-color="#c98b64"/><stop offset=".76" stop-color="#af7152"/><stop offset="1" stop-color="#87513f"/></radialGradient>
+ <linearGradient id="skin" x1=".12" y1=".08" x2=".85" y2="1"><stop stop-color="#e6a878"/><stop offset=".38" stop-color="#ce8b62"/><stop offset=".75" stop-color="#b37150"/><stop offset="1" stop-color="#8e513d"/></linearGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c48962"/><stop offset=".6" stop-color="#a66549"/><stop offset="1" stop-color="#7d4a3c"/></linearGradient>
+ <linearGradient id="linen" x1="0" y1=".1" x2="1" y2=".9"><stop stop-color="#fff1c9"/><stop offset=".35" stop-color="#f4db9d"/><stop offset=".7" stop-color="#dfb77c"/><stop offset="1" stop-color="#b68a5e"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#74afa2"/><stop offset=".36" stop-color="#438e84"/><stop offset=".76" stop-color="#29665f"/><stop offset="1" stop-color="#214c50"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff5d9"/><stop offset=".65" stop-color="#f3dfb4"/><stop offset="1" stop-color="#d8b987"/></linearGradient>
+</defs>
+<ellipse cx="198" cy="303" rx="170" ry="24" fill="url(#ground)"/>
+<!-- Wavy hair behind the shoulders -->
+<path d="M154 59Q151 32 175 20Q197 8 218 23Q239 36 239 65Q236 86 244 103Q253 119 248 136Q245 151 253 166Q264 186 252 202Q239 215 215 207L153 205Q133 193 143 171Q150 158 142 146Q134 133 144 116Q153 102 149 87Q146 73 154 59Z" fill="url(#hair)"/>
+<g fill="none" stroke="url(#strand)" stroke-width="3.5" stroke-linecap="round">
+ <path d="M160 53Q147 83 157 105Q163 119 151 136Q145 147 155 163Q162 178 149 192"/>
+ <path d="M170 41Q156 67 165 92Q172 110 162 130Q155 148 166 163Q173 179 160 199"/>
+ <path d="M224 42Q237 62 230 83Q225 100 238 121Q246 137 237 155Q234 170 247 184Q252 195 242 204"/>
+ <path d="M218 67Q225 89 219 106Q215 122 228 141Q238 155 229 174Q225 186 236 199"/>
+ <path d="M150 99Q155 112 147 126Q141 138 151 150M174 101Q179 113 169 132Q162 145 171 157Q179 170 167 186M235 91Q233 106 242 119Q249 131 243 144M233 158Q240 170 243 175"/>
+</g>
+<!-- Far leg folded under the knee -->
+<path d="M194 217Q214 210 243 217L283 230Q301 238 297 252Q294 262 281 269L219 295 205 281 260 251 211 250Z" fill="url(#shade)"/>
+<path d="M279 251Q287 249 291 254Q292 261 281 267L229 292 217 300 204 299 200 291 218 280 257 255Z" fill="url(#skin)"/>
+<path d="M208 286Q199 289 192 296L176 300Q171 304 179 308L199 309 218 301 224 292Z" fill="url(#skin)"/>
+<path d="M220 290Q250 278 274 263" fill="none" stroke="#e3a578" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+<!-- Shorts and seated hips -->
+<path d="M163 202Q151 218 150 234Q158 253 185 256L214 251Q230 246 242 232L232 214 207 204Z" fill="url(#teal)"/>
+<path d="M156 229Q166 239 185 243M207 239Q221 233 231 220" fill="none" stroke="#91b8a0" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>
+<!-- Near thigh and folded shin -->
+<path d="M170 229Q154 220 137 217L104 211Q88 209 81 222Q75 235 88 246Q100 254 119 257L152 269 171 250 123 233 160 246Z" fill="url(#skin)"/>
+<path d="M89 238Q96 236 106 241L167 267 191 283 186 296 161 286 103 262Q82 251 81 239Z" fill="url(#skin)"/>
+<path d="M91 225Q97 218 108 219L135 224M98 250Q119 260 147 271" fill="none" stroke="#e8ad80" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+<path d="M178 281Q186 283 193 288L207 293Q214 298 209 302Q203 305 193 302L173 298 166 290Z" fill="url(#skin)"/>
+<path d="M174 287Q177 283 182 286L192 299 187 302Z" fill="#775340"/>
+<path d="M188 290L198 300 203 301" fill="none" stroke="#775340" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M171 295Q187 302 207 303" fill="none" stroke="#684935" stroke-width="3" stroke-linecap="round"/>
+<!-- Neck and softly folded linen shirt -->
+<path d="M181 88Q183 107 171 116L166 130 196 145 216 126Q203 115 205 96Z" fill="url(#shade)"/>
+<path d="M173 110Q157 111 149 126Q140 142 142 165L150 201 151 216Q178 231 215 220L232 211Q218 182 223 160L228 141Q224 124 209 117L199 115Q188 129 173 110Z" fill="url(#linen)"/>
+<path d="M173 111Q186 132 200 124L208 116M152 177Q159 195 156 210M169 205Q191 216 214 207M215 166Q209 186 221 201" fill="none" stroke="#bb9163" stroke-width="2" opacity=".75" stroke-linecap="round"/>
+<path d="M153 127Q160 117 170 118M162 188Q171 201 186 202" fill="none" stroke="#fff0c4" stroke-width="3.5" opacity=".75" stroke-linecap="round"/>
+<!-- Far arm -->
+<path d="M215 135Q226 137 232 150L246 177 267 188 263 201 236 190Q229 187 226 180L211 157Z" fill="url(#skin)"/>
+<path d="M210 120Q225 122 230 139L233 150 215 160 208 144Z" fill="url(#linen)"/>
+<path d="M216 156L232 149" stroke="#b98e62" stroke-width="2" fill="none"/>
+<!-- Near arm reaching toward the book -->
+<path d="M149 148Q141 161 143 177Q145 187 158 192L196 204 207 192 164 175 169 153Z" fill="url(#skin)"/>
+<path d="M148 126Q142 133 139 151L139 160 163 166 172 144 168 126Z" fill="url(#linen)"/>
+<path d="M140 157Q152 163 164 163" fill="none" stroke="#b88d61" stroke-width="2"/>
+<path d="M150 174Q155 181 166 184L188 192" fill="none" stroke="#e5a57b" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+<!-- Face tilted gently toward the book -->
+<g transform="rotate(9 194 67)">
+ <path d="M164 54Q169 32 190 28Q216 26 229 49Q235 65 230 82Q227 101 211 112Q202 119 189 111Q171 102 165 85Q158 69 164 54Z" fill="url(#face)"/>
+ <path d="M166 72Q157 65 158 78Q159 89 168 91L172 84Z" fill="url(#face)"/>
+ <path d="M162 75Q166 72 168 81" fill="none" stroke="#a5664b" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M175 64Q183 60 192 64M208 64Q217 62 224 67" fill="none" stroke="#47312c" stroke-width="2.7" stroke-linecap="round"/>
+ <path d="M175 72Q182 68 191 73Q184 77 176 73Z M208 74Q215 70 223 74Q217 78 209 75Z" fill="#e8c4a4"/>
+ <ellipse cx="185" cy="73.5" rx="2.5" ry="2.8" fill="#38272a"/><ellipse cx="217" cy="75" rx="2.4" ry="2.7" fill="#38272a"/>
+ <path d="M175 72Q182 68 191 73M208 74Q215 70 223 74" fill="none" stroke="#49302a" stroke-width="1.7" stroke-linecap="round"/>
+ <circle cx="185.5" cy="72.6" r=".7" fill="#f4d1a6"/><circle cx="217.5" cy="74.2" r=".7" fill="#f4d1a6"/>
+ <path d="M199 71Q199 78 195 85Q197 89 202 88L205 86" fill="none" stroke="#a5694b" stroke-width="1.7" stroke-linecap="round"/>
+ <ellipse cx="181" cy="86" rx="9" ry="6" fill="url(#blush)"/><ellipse cx="218" cy="88" rx="8" ry="5" fill="url(#blush)"/>
+ <path d="M187 94Q198 98 211 94Q208 103 199 104Q191 103 187 94Z" fill="#985647"/>
+ <path d="M189 95Q200 98 209 95Q204 100 198 100Q193 99 189 95Z" fill="#f5d7b8"/>
+ <path d="M193 105Q200 108 206 104" fill="none" stroke="#cf8969" stroke-width="1.5" stroke-linecap="round"/>
+ <!-- Part and hairline -->
+ <path d="M161 75Q155 56 164 39Q174 22 192 21Q216 19 230 38Q240 52 231 72L226 75Q228 58 216 48Q205 42 199 34Q186 48 174 51Q170 63 167 76Z" fill="url(#hair)"/>
+ <path d="M199 29Q189 40 176 45Q164 53 164 68M202 28Q221 32 230 50" fill="none" stroke="url(#strand)" stroke-width="3" stroke-linecap="round"/>
+ <path d="M165 85Q168 96 165 104" fill="none" stroke="#2c252b" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="166" cy="88" r="2.5" fill="#e5ba72"/>
+</g>
+<!-- Open book resting across her lap -->
+<path d="M188 177Q214 174 234 187Q249 174 278 170L282 205Q252 207 235 221Q212 211 190 212Z" fill="#6b4b3e"/>
+<path d="M190 174Q214 172 233 185L234 216Q215 205 193 205Z" fill="url(#paper)"/>
+<path d="M235 185Q252 173 276 169L278 201Q251 206 236 216Z" fill="url(#paper)"/>
+<path d="M234 185L235 216" stroke="#ad865f" stroke-width="2" fill="none"/>
+<g stroke="#ae916c" stroke-width="1.1" opacity=".65" fill="none" stroke-linecap="round">
+ <path d="M197 182Q214 182 227 190M198 188Q215 189 227 196M199 194Q215 195 228 202"/>
+ <path d="M242 190Q254 181 270 178M242 196Q257 187 271 184M243 202Q257 194 272 190"/>
+</g>
+<!-- Hands on the pages -->
+<path d="M192 195Q198 192 204 195L210 200Q212 203 208 204L200 201 196 203 190 201Z" fill="url(#skin)"/>
+<path d="M260 184Q265 182 270 185L275 191Q276 194 272 195L266 191 261 192 257 189Z" fill="url(#face)"/>
+<path d="M198 197L206 201M263 186L270 190" stroke="#a66b4c" stroke-width="1" stroke-linecap="round"/>
+</svg>

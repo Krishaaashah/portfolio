@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 390">
+<defs>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#171b30"/><stop offset=".45" stop-color="#403047"/><stop offset=".72" stop-color="#29243a"/><stop offset="1" stop-color="#171c31"/></linearGradient>
+ <radialGradient id="skin" cx=".34" cy=".31" r=".9"><stop stop-color="#d89b73"/><stop offset=".48" stop-color="#be805e"/><stop offset=".8" stop-color="#a56a50"/><stop offset="1" stop-color="#86513f"/></radialGradient>
+ <linearGradient id="arm" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#edaf80"/><stop offset=".6" stop-color="#ce8966"/><stop offset="1" stop-color="#9d5d4a"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#f0d99e"/><stop offset="1" stop-color="#bd8c63"/></linearGradient>
+ <linearGradient id="shorts" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#5ca59a"/><stop offset=".5" stop-color="#27756f"/><stop offset="1" stop-color="#204c58"/></linearGradient>
+ <linearGradient id="pages" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff4d8"/><stop offset="1" stop-color="#d9bb86"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fc7bc"/><stop offset=".45" stop-color="#4e777e"/><stop offset="1" stop-color="#263c53"/></linearGradient>
+</defs>
+<!-- Hair behind the shoulders -->
+<path d="M66 87Q59 45 89 25Q115 7 149 18Q185 23 195 62Q203 91 197 126Q197 164 218 206Q229 239 210 264L174 279 58 270Q42 246 52 214Q67 171 62 137Z" fill="url(#hair)" stroke="#30283b" stroke-width="2"/>
+<path d="M76 92Q64 139 66 172T54 238M85 106Q76 160 73 187T65 250M179 90Q190 139 184 157T205 240M188 114Q193 161 207 189T211 233" fill="none" stroke="#695064" stroke-width="3" opacity=".65"/>
+<!-- Legs -->
+<path d="M91 244Q89 273 93 298L85 358Q82 369 92 372L105 370Q112 345 119 314L127 260Z" fill="url(#arm)" stroke="#985d4c" stroke-width="1.5"/>
+<path d="M133 253Q140 282 145 305L153 362Q156 373 170 370L177 363Q172 339 169 306L165 257Z" fill="url(#skin)" stroke="#985d4c" stroke-width="1.5"/>
+<path d="M99 282Q105 297 99 325L93 355M150 284Q154 308 159 330" fill="none" stroke="#efb68c" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+<!-- Sandals -->
+<path d="M84 357Q91 363 103 358L108 368Q111 374 101 376L70 376Q64 373 69 369Z" fill="#343044"/>
+<path d="M152 359Q164 365 175 357L184 369Q188 375 179 377L150 376Q146 372 152 359Z" fill="#343044"/>
+<path d="M70 371Q87 374 104 370M150 372Q168 375 183 371" fill="none" stroke="#ce9c58" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 364L96 370 101 362M156 363L171 370 176 363" fill="none" stroke="#b88352" stroke-width="4" stroke-linecap="round"/>
+<!-- Shorts -->
+<path d="M82 202Q78 228 80 266Q100 274 120 269L130 246 137 269Q154 275 175 265L169 209Z" fill="url(#shorts)" stroke="#28555a" stroke-width="2"/>
+<path d="M84 259Q102 267 119 262M139 261Q157 267 173 258M127 218L130 244M88 220Q94 229 103 232M157 220L168 233" fill="none" stroke="#8bb7a3" stroke-width="2" opacity=".7"/>
+<!-- Shirt and neck -->
+<path d="M109 100L105 128 93 137Q121 162 152 134L144 124 145 101Z" fill="url(#skin)"/>
+<path d="M105 126Q91 127 76 139L60 177 80 187 86 174 81 217Q117 233 171 216L166 172 173 184 194 174 180 140Q166 128 148 126Q132 145 113 134Z" fill="url(#shirt)" stroke="#b48a64" stroke-width="2"/>
+<path d="M105 127Q119 146 134 145Q145 141 151 127M87 168Q89 189 85 207M160 170Q157 192 168 208M90 210Q126 219 165 209M68 174L81 181M174 179L188 172" fill="none" stroke="#bc966f" stroke-width="2" opacity=".8"/>
+<path d="M94 141Q106 138 110 144M153 140Q169 144 175 157" fill="none" stroke="#fff1c4" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<!-- Face, guided by the supplied portrait -->
+<path d="M80 62Q83 36 112 30Q150 25 171 55Q177 70 173 91Q168 111 151 122Q137 130 122 123Q99 115 88 99Q81 87 80 62Z" fill="url(#skin)"/>
+<path d="M171 73Q181 69 181 82Q180 93 172 97L169 91Z" fill="url(#skin)"/>
+<path d="M174 79Q178 77 177 85L174 89" fill="none" stroke="#91583f" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M91 71Q101 66 111 70M139 71Q150 68 161 74" fill="none" stroke="#392b2c" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M93 79Q102 75 111 81Q102 84 94 81M139 82Q150 77 159 83Q150 86 141 84" fill="#dfb79b"/>
+<path d="M93 79Q102 75 111 81M139 82Q150 77 159 83" fill="none" stroke="#382b2c" stroke-width="1.8" stroke-linecap="round"/>
+<ellipse cx="102" cy="80" rx="3.1" ry="3.5" fill="#35292a"/><ellipse cx="148" cy="82" rx="3.1" ry="3.5" fill="#35292a"/>
+<circle cx="103" cy="78.7" r=".8" fill="#f5d9bb"/><circle cx="149" cy="80.7" r=".8" fill="#f5d9bb"/>
+<path d="M123 82Q122 91 118 96Q121 100 126 98M128 98Q131 97 132 95" fill="none" stroke="#995f46" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M108 105Q120 108 128 106Q137 105 145 104Q137 116 124 115Q115 113 108 105Z" fill="#925447"/>
+<path d="M112 107Q127 111 141 106Q134 112 124 111Q117 110 112 107Z" fill="#f2d4b3"/>
+<path d="M105 100Q108 103 110 104M145 100Q147 102 146 105" fill="none" stroke="#a96b50" stroke-width="1.2" stroke-linecap="round"/>
+<ellipse cx="98" cy="94" rx="8" ry="4" fill="#c77660" opacity=".22"/><ellipse cx="155" cy="96" rx="8" ry="4" fill="#c77660" opacity=".22"/>
+<!-- Parted hair and loose strands -->
+<path d="M75 76Q68 48 87 31Q111 11 144 21Q178 22 190 58Q196 77 179 97L171 82Q170 65 158 54Q143 43 132 34Q115 53 94 60Q87 66 82 85Z" fill="url(#hair)"/>
+<path d="M84 54Q105 40 126 29M137 28Q166 36 179 60M82 61Q102 48 116 43" fill="none" stroke="#76576b" stroke-width="2.5" opacity=".75" stroke-linecap="round"/>
+<path d="M83 87Q81 119 75 139Q69 160 72 184M174 88Q171 117 179 140Q185 157 182 174" fill="none" stroke="#30263a" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#e9bd6b" stroke-width="2"><ellipse cx="80" cy="100" rx="4" ry="7"/><ellipse cx="177" cy="99" rx="4" ry="7"/></g>
+<!-- Arms -->
+<path d="M64 176Q57 189 54 208Q53 218 65 222L100 229 106 217 72 207 81 185Z" fill="url(#arm)" stroke="#a36450" stroke-width="1.5"/>
+<path d="M175 182L184 176Q200 198 201 211Q200 221 186 226L158 231 155 219 183 209Z" fill="url(#skin)" stroke="#a36450" stroke-width="1.5"/>
+<!-- Open book -->
+<path d="M65 187Q102 186 128 202Q151 187 191 184L187 232Q156 232 128 246Q98 232 69 232Z" fill="#6d4b41" stroke="#483542" stroke-width="2"/>
+<path d="M68 184Q101 184 127 200L127 239Q101 226 72 226Z" fill="url(#pages)"/>
+<path d="M129 200Q153 184 188 181L183 224Q155 227 129 239Z" fill="url(#pages)"/>
+<path d="M128 202V240" stroke="#aa805d" stroke-width="2"/>
+<g fill="none" stroke="#ae936d" stroke-width="1.3" opacity=".7">
+ <path d="M76 193Q99 195 119 205M77 199Q99 201 119 211M78 205Q100 207 119 217M79 211Q101 214 119 223"/>
+ <path d="M137 205Q158 193 179 192M137 211Q158 200 178 198M137 217Q158 207 177 204M137 223Q157 214 176 211"/>
+</g>
+<path d="M62 210Q68 206 74 210L79 218Q78 222 72 221L63 218Z" fill="url(#arm)"/>
+<path d="M190 207Q183 205 178 211L174 219Q176 223 182 220L192 215Z" fill="url(#skin)"/>
+</svg>
