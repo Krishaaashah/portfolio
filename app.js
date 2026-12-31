@@ -10,11 +10,11 @@ $('#exhibit-tabs').innerHTML=shelves.map((s,i)=>'<button class="bookcase" data-e
 function selectExhibit(i){
  $$('.bookcase').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  let body='',art=objectArt(i);
- if(i===0)body='<h3>Fraudulent transaction detection</h3><p>Published patent application · 12 December 2025</p><button class="panel-action image-open" data-image="assets/patent-journal.png" data-caption="Official Journal of the Patent Office, issue 50/2025">View journal cover ↗</button>';
- if(i===1)body='<h3>Leveraging Machine and Deep Learning to Uncover Fraud in Financial Transactions</h3><p>IEEE AISTS 2025 · Co-authored research paper</p>'+external('https://ieeexplore.ieee.org/document/11233148','Read paper');
- if(i===2)body='<h3>LeetCode</h3><p>Problem-solving practice and coding activity.</p>'+external('https://leetcode.com/u/Krisha_shahh/','Open profile');
+ if(i===0)body='<h3>Fraudulent transaction detection</h3><p>My patent application was published on 12 December 2025.</p><button class="panel-action image-open" data-image="assets/patent-journal.png" data-caption="Official Journal of the Patent Office, issue 50/2025">View journal cover ↗</button>';
+ if(i===1)body='<h3>Leveraging Machine and Deep Learning to Uncover Fraud in Financial Transactions</h3><p>I co-authored this paper for IEEE AISTS 2025.</p>'+external('https://ieeexplore.ieee.org/document/11233148','Read paper');
+ if(i===2)body='<h3>LeetCode</h3><p>I practice coding and problem solving here.</p>'+external('https://leetcode.com/u/Krisha_shahh/','Open profile');
  if(i===3){
-  body='<h3>IDEA 2.0 Hackathon</h3><p>Team Checkmates · All-women category winner · ₹1 lakh</p>'+external(D.projects[0].url,'UniResolve');
+  body='<h3>IDEA 2.0 Hackathon</h3><p>I led Team Checkmates to win the all-women category and ₹1 lakh.</p>'+external(D.projects[0].url,'UniResolve');
   const pics=[['award-team.png','Team Checkmates with the award'],['award-stage.png','Award ceremony'],['award-trophy.png','Trophy presentation'],['award-finalists.png','Top ten teams'],['award-news.png','Winners announcement']];
   art='<div class="photo-grid">'+pics.map(p=>'<button data-image="assets/'+p[0]+'" data-caption="'+esc(p[1])+'"><img loading="lazy" src="assets/'+p[0]+'" alt="'+esc(p[1])+'"></button>').join('')+'</div>';
  }
@@ -27,42 +27,59 @@ $('#close-image').addEventListener('click',()=>dialog.close());dialog.addEventLi
 // Original engraved project plates.
 const poster=GalleryArt.poster;
 const bugArt='<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffe1a0" d="M6 2h2v3h4V2h2v4h2v3h3v2h-3v3h3v2h-4v2H5v-2H1v-2h3v-3H1V9h3V6h2z"/><path fill="#805334" d="M9 7h2v9H9z"/></svg>';
-const short=['AI complaint triage and PII masking.','Multi-agent financial assistance for gig workers.','RAG and forecasting for retirement planning.','Real-time transaction fraud prediction.'];
-const bugPos=[[86,16],[18,70],[83,73],[13,19]];
-$('#project-grid').innerHTML=D.projects.map((p,i)=>'<article class="project-card" id="project-'+p.id+'"><div class="poster">'+poster(i)+'<button class="poster-bug" data-bug="'+p.id+'" style="left:'+bugPos[i][0]+'%;top:'+bugPos[i][1]+'%" aria-label="Collect bug on '+esc(p.name)+'">'+bugArt+'</button></div><div class="project-body"><h3>'+esc(p.name)+'</h3><p>'+short[i]+'</p><div class="project-links">'+external(p.url,'GitHub repository')+'<details class="project-more"><summary>Details</summary><p>'+esc(p.detail)+'</p></details></div></div></article>').join('');
-// One bug appears after five seconds, lives for five seconds, then vanishes.
-// Pause while the gallery is off screen or the tab is hidden.
-let caught=0,spawnTimer=0,lifeTimer=0,currentBug=null,inView=false;
-const bugs=$$('.poster-bug'),posters=$$('.project-card .poster');
-bugs.forEach(b=>{b.hidden=true;b.style.removeProperty('left');b.style.removeProperty('top')});
-function hideBug(){
- clearTimeout(lifeTimer);lifeTimer=0;
- if(currentBug){currentBug.hidden=true;currentBug.classList.remove('live');currentBug=null}
+$('#project-grid').innerHTML=D.projects.map((p,i)=>'<article class="project-card" id="project-'+p.id+'"><div class="poster">'+poster(i)+'</div><div class="project-body"><h3><a class="project-link" href="'+esc(p.url)+'">'+esc(p.name)+'</a></h3><p>'+esc(p.summary)+'</p><div class="project-links"><span class="panel-action">GitHub repository ↗</span></div><p class="project-detail">'+esc(p.detail)+'</p></div></article>').join('');
+// Keep two independent bugs active while the gallery is visible.
+let caught=0,inView=false;
+const posters=$$('.project-card .poster'),slots=[{button:null,life:0,wait:0},{button:null,life:0,wait:0}];
+const bugRadius=27;
+function clearSlot(s){
+ clearTimeout(s.life);clearTimeout(s.wait);s.life=0;s.wait=0;
+ if(s.button){s.button.remove();s.button=null}
 }
-function schedule(delay=5000){
- clearTimeout(spawnTimer);spawnTimer=0;
- if(inView&&!document.hidden)spawnTimer=setTimeout(spawnBug,delay);
+function scheduleBug(s,delay){
+ clearTimeout(s.wait);s.wait=0;
+ if(inView&&!document.hidden)s.wait=setTimeout(()=>spawnBug(s),delay);
 }
-function spawnBug(){
- hideBug();
- const visible=posters.map((el,i)=>({el,i,r:el.getBoundingClientRect()})).filter(o=>o.r.bottom>85&&o.r.top<innerHeight-35&&o.r.width>70);
- if(!visible.length){schedule(1000);return}
- const {r,i}=visible[Math.floor(Math.random()*visible.length)];
- const b=bugs[i],lo=Math.max(22,85-r.top),hi=Math.min(r.height-22,innerHeight-22-r.top);
- if(hi<=lo){schedule(1000);return}
- b.style.left=(22+Math.random()*(r.width-44))+'px';
- b.style.top=(lo+Math.random()*(hi-lo))+'px';
- b.hidden=false;b.classList.add('live');currentBug=b;
- lifeTimer=setTimeout(()=>{hideBug();schedule()},5000);
+function spawnBug(s){
+ clearSlot(s);
+ const other=slots.find(x=>x!==s)?.button;
+ const visible=posters.map((el,i)=>({el,i,r:el.getBoundingClientRect()})).filter(o=>
+  o.r.width>bugRadius*2&&Math.min(o.r.bottom-4,innerHeight-30)-Math.max(o.r.top+4,80)>bugRadius*2);
+ if(!visible.length){scheduleBug(s,800);return}
+ const otherPoster=other?.parentElement;
+ const preferred=visible.filter(o=>o.el!==otherPoster);
+ const choices=preferred.length?preferred:visible;
+ for(let attempt=0;attempt<12;attempt++){
+  const {el,i,r}=choices[Math.floor(Math.random()*choices.length)];
+  const lo=Math.max(bugRadius,80-r.top+bugRadius),hi=Math.min(r.height-bugRadius,innerHeight-30-r.top-bugRadius);
+  if(hi<lo)continue;
+  const x=bugRadius+Math.random()*(r.width-2*bugRadius),y=lo+Math.random()*(hi-lo);
+  if(other&&other.parentElement===el&&Math.hypot(x-parseFloat(other.style.left),y-parseFloat(other.style.top))<65)continue;
+  const b=document.createElement('button');b.type='button';b.className='poster-bug live';
+  b.setAttribute('aria-label','Collect bug on '+D.projects[i].name);
+  b.style.left=x+'px';b.style.top=y+'px';b.innerHTML=bugArt;
+  b.addEventListener('click',e=>{
+   e.stopPropagation();if(s.button!==b)return;
+   caught++;$('#bug-count').textContent='Bugs found · '+caught;
+   clearSlot(s);scheduleBug(s,650);
+  });
+  el.appendChild(b);s.button=b;
+  s.life=setTimeout(()=>{clearSlot(s);scheduleBug(s,800)},5000);
+  return;
+ }
+ scheduleBug(s,800);
 }
-bugs.forEach(b=>b.addEventListener('click',()=>{
- if(b!==currentBug)return;
- caught++;$('#bug-count').textContent='Bugs found · '+caught;
- hideBug();schedule();
-}));
-function syncBugs(){clearTimeout(spawnTimer);hideBug();if(inView&&!document.hidden)schedule()}
+function syncBugs(){slots.forEach(s=>{clearSlot(s);scheduleBug(s,2500)})}
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncBugs()},{threshold:.08}).observe($('#projects'));
 document.addEventListener('visibilitychange',syncBugs);
+let scrollFrame=0;
+window.addEventListener('scroll',()=>{
+ if(scrollFrame||!inView)return;
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0;
+  slots.forEach(s=>{if(s.button){const r=s.button.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-30){clearSlot(s);scheduleBug(s,250)}}});
+ });
+},{passive:true});
 // Résumé skills, grouped around Krisha.
 const categories=[
  {name:'AI & Machine Learning',items:['Machine Learning','Deep Learning','NLP','Computer Vision','Generative AI','LLMs','RAG','Agentic AI','Reinforcement Learning'],exploring:['Reinforcement Learning']},
@@ -101,7 +118,7 @@ const certs=[
  ['AWS Certified AI Practitioner','Amazon Web Services','https://www.credly.com/badges/a6bdccf5-1d31-4fab-bdd0-b1d94bbebfc6/public_url','#34536a','#648583'],
  ['McKinsey Forward Learner','McKinsey & Company','https://www.credly.com/badges/6175e350-b9e2-4558-9ce3-5da9d9a05188/public_url','#55465e','#997579']
 ];
-$('#folder-grid').innerHTML=certs.map(c=>'<details class="folder"><summary><div class="cert-poster" style="--cert-a:'+c[3]+';--cert-b:'+c[4]+'"><div class="diploma"><small>'+esc(c[1])+'</small><strong>'+esc(c[0])+'</strong><span class="seal"></span></div></div><div class="folder-label">'+esc(c[0])+'</div></summary><div class="folder-content">'+external(c[2],'Verify credential')+'</div></details>').join('');
+$('#folder-grid').innerHTML=certs.map(c=>'<a class="folder cert-link" href="'+esc(c[2])+'"><div class="cert-poster" style="--cert-a:'+c[3]+';--cert-b:'+c[4]+'"><div class="diploma"><small>'+esc(c[1])+'</small><strong>'+esc(c[0])+'</strong><span class="seal"></span></div></div><div class="folder-label">'+esc(c[0])+'</div></a>').join('');
 
 const nav=$('#navigation'), menu=$('.menu-toggle');
 const bar=$('.topbar');function updateBar(){bar.classList.toggle('scrolled',window.scrollY>Math.max(30,$('.hero').clientHeight-70))}window.addEventListener('scroll',updateBar,{passive:true});updateBar();
@@ -111,7 +128,7 @@ const panel=$('#whisker-panel'),cat=$('#cat-button'),log=$('#chat-log');
 let tourIndex=-1, online=false, busy=false;
 const chatHistory=[];
 function remember(q,a){chatHistory.push({role:"user",content:q},{role:"assistant",content:a});if(chatHistory.length>8)chatHistory.splice(0,chatHistory.length-8)}
-function openCat(){const greeting=$('#cat-greeting');if(greeting)greeting.hidden=true;panel.hidden=false;cat.setAttribute('aria-expanded','true');if(!log.children.length)say('Oh. A visitor. I’m Whisker, the museum cat. Ask me about Krisha or start a tour.')}
+function openCat(){const greeting=$('#cat-greeting');if(greeting)greeting.hidden=true;panel.hidden=false;cat.setAttribute('aria-expanded','true');if(!log.children.length)say('Oh. A visitor. I’m Whisker, the museum cat. I can guide you through the portfolio.')}
 function closeCat(){panel.hidden=true;cat.setAttribute('aria-expanded','false');stopTour()}
 function say(text,user,href){
  const b=document.createElement('div');b.className='bubble'+(user?' user':'');b.textContent=text;
@@ -122,12 +139,12 @@ cat.addEventListener('click',()=>panel.hidden?openCat():closeCat());
 $('#shore-cat').addEventListener('click',()=>panel.hidden?openCat():closeCat());
 new IntersectionObserver(([entry])=>document.body.classList.toggle('shore-visible',entry.isIntersecting),{threshold:.25}).observe($('.hero'));$('#close-chat').addEventListener('click',closeCat);
 const stops=[
- ['#home','Welcome to the shore. That’s Krisha enjoying the shore. I was about to nap here.'],
- ['#museum','Here are the four museum exhibits. Select one to explore it.'],
- ['#projects','These are Krisha’s featured projects. Each links to its repository.'],
- ['#skills','The graph groups Krisha’s skills from her résumé. Select a category to explore it.'],
- ['#certifications','Open the folders to view the credentials.'],
- ['#contact','Here’s how to reach Krisha. That’s the tour. Nap time for me.']
+ ['#home','Welcome to the shore. I was about to nap here.'],
+ ['#museum','I’ll show you the four exhibits. Select one to explore it.'],
+ ['#projects','I’ll leave you to explore the projects. Each opens its repository.'],
+ ['#skills','I can show you the skills grouped on this map. Select a category.'],
+ ['#certifications','I’ve marked the credentials for you. Each opens its verification page.'],
+ ['#contact','I’ll leave you with the contact links. That’s the tour. Nap time for me.']
 ];
 function goTour(i){tourIndex=i;$('#tour-controls').hidden=false;$('#tour-progress').textContent='Tour '+(i+1)+' / '+stops.length;$('#tour-prev').disabled=i===0;$('#tour-next').textContent=i===stops.length-1?'Finish':'Next →';$(stops[i][0]).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});say(stops[i][1])}
 function startTour(){openCat();goTour(0)}
@@ -140,13 +157,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dia
 function localAnswer(q){
  const s=q.toLowerCase();
  const aliases=[[/uniresolve|hackathon|union bank|complaint|award/,'uniresolve'],[/niti|saathi|gig worker|informal worker/,'niti'],[/wealthwise|retirement|pension/,'wealthwise'],[/credit card|fraud detection|fraud project/,'fraud']];
- for(const [re,id] of aliases)if(re.test(s)){const p=D.projects.find(x=>x.id===id);return [p.name+' — '+p.summary+' '+p.detail,p.url]}
+ for(const [re,id] of aliases)if(re.test(s)){const p=D.projects.find(x=>x.id===id);return [p.name+' · Portfolio note — “'+p.summary+' '+p.detail+'”',p.url]}
  const matches=[
  [/patent|invention/,D.facts[1]],[/paper|publication|ieee|research/,D.facts[2]],[/leetcode|coding problem/,D.facts[4]],[/certif|credential|mckinsey|aws/,D.facts[5]],[/email|contact|linkedin|reach|phone/,D.facts[6]],[/skill|tech stack|language|python|machine learning/,D.facts[7]],[/education|college|about|who is|krisha|degree/,D.facts[0]]
  ];
- for(const [re,f] of matches)if(re.test(s))return [f.text,f.href];
+ for(const [re,f] of matches)if(re.test(s))return ['Portfolio note — “'+f.text+'”',f.href];
  if(/project|portfolio|work/.test(s))return ['The featured projects are UniResolve, Niti Saathi, WealthWise and Credit Card Fraud Detection. Open the project collection to explore them.','#projects'];
- return ['I can help with Krisha’s projects, research, skills, awards or contact details. Try asking about UniResolve or the IEEE paper.','#museum'];
+ return ['I can guide you through projects, research, skills, awards or contact details. Try asking about UniResolve or the IEEE paper.','#museum'];
 }
 if(location.protocol==='http:'||location.protocol==='https:')fetch('/api/status').then(r=>r.ok?r.json():null).then(s=>{online=!!(s&&s.ai);$('#chat-mode').textContent=online?'AI chat':'Portfolio Q&A'}).catch(()=>{});
 $('#chat-form').addEventListener('submit',async e=>{
