@@ -184,6 +184,7 @@ $('#tour-stop').addEventListener('click',()=>{stopTour();say('Tour ended. Feel f
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!dialog.open){closeCat();(document.body.classList.contains('shore-visible')?$('#shore-cat'):cat).focus()}});
 function localAnswer(q){
  const s=q.toLowerCase();
+ if(/^(hi|hey|hello|hiya|good morning|good evening)[\s,!.]*(whisker)?[\s,!.]*$/.test(s))return ['Hello! I’m Whisker. Ask me about Krisha’s projects, research or skills.','#home'];
  const aliases=[[/uniresolve|hackathon|union bank|complaint|award/,'uniresolve'],[/niti|saathi|gig worker|informal worker/,'niti'],[/wealthwise|retirement|pension/,'wealthwise'],[/credit card|fraud detection|fraud project/,'fraud']];
  for(const [re,id] of aliases)if(re.test(s)){const p=D.projects.find(x=>x.id===id);return [p.name+' · Portfolio note — “'+p.summary+' '+p.detail+'”',p.url]}
  const matches=[
@@ -199,12 +200,17 @@ $('#chat-form').addEventListener('submit',async e=>{
  if(online){
   const pending=document.createElement('div');pending.className='bubble thinking';pending.textContent='Whisker is thinking…';log.appendChild(pending);log.scrollTop=log.scrollHeight;
   try{
-   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:chatHistory})});
-   if(!r.ok)throw new Error(r.status===429?'rate':'unavailable');
+   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:chatHistory}),signal:AbortSignal.timeout(28000)});
+   if(!r.ok){let code='connection';try{const detail=await r.json();if(['config','origin','rate','credentials','quota','model','configuration','timeout','provider','connection'].includes(detail.error))code=detail.error}catch{}throw new Error(code)}
    const out=await r.json();pending.remove();
    const source=typeof out.source==='string'&&(/^(#[a-z]+|https:\/\/(github\.com|ieeexplore\.ieee\.org|leetcode\.com)\/)/.test(out.source))?out.source:null;
    say(out.answer,false,source);remember(q,out.answer);busy=false;return;
-  }catch(err){pending.remove();say(err.message==='rate'?'I’ve hit the chat limit. Please try again in a minute.':'Live chat is unavailable. I’ll check the portfolio notes.')}
+  }catch(err){
+   pending.remove();
+   const code=err.name==='TimeoutError'?'timeout':(['config','origin','rate','credentials','quota','model','configuration','timeout','provider','connection'].includes(err.message)?err.message:'connection');
+   const messages={rate:'Chat is busy. Please try again in a minute.',quota:'The AI quota is currently exhausted.',credentials:'The AI connection needs a valid API key.',config:'Live AI is not configured.',model:'The selected AI model is unavailable.',configuration:'The AI request configuration needs attention.',origin:'This site address was rejected.',timeout:'The AI response took too long.',provider:'The AI service is temporarily unavailable.',connection:'The live chat connection failed.'};
+   say(messages[code]+' ( '+code+' )');
+  }
  }
  const answer=localAnswer(q);say(answer[0],false,answer[1]);remember(q,answer[0]);busy=false;
 });

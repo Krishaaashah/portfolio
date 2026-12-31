@@ -27,6 +27,37 @@ function parseAnswer(text){
  if(!result||typeof result.answer!=='string'||!result.answer.trim())throw Error('Empty response');
  return {answer:result.answer.trim().slice(0,2400),source:Object.hasOwn(sources,result.sourceId)?sources[result.sourceId]:null};
 }
+class ChatError extends Error{
+ constructor(code){super(code);this.code=code}
+}
+function chatErrorCode(error){
+ if(error instanceof ChatError)return error.code;
+ if(error?.name==='TimeoutError'||error?.name==='AbortError')return 'timeout';
+ return 'connection';
+}
+async function geminiRequest(url,options,request){
+ const deadline=Date.now()+23000;
+ for(let attempt=0;attempt<2;attempt++){
+  const remaining=deadline-Date.now();
+  if(remaining<500)throw new ChatError('timeout');
+  const response=await request(url,{...options,signal:AbortSignal.timeout(remaining)});
+  if((response.status===502||response.status===503)&&attempt===0&&deadline-Date.now()>1500){
+   await new Promise(resolve=>setTimeout(resolve,400));continue;
+  }
+  if(!response.ok){
+   if(response.status===401||response.status===403)throw new ChatError('credentials');
+   if(response.status===429)throw new ChatError('quota');
+   if(response.status===404)throw new ChatError('model');
+   if(response.status===400){
+    let detail='';try{detail=JSON.stringify(await response.json())}catch{}
+    throw new ChatError(/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(detail)?'credentials':'configuration');
+   }
+   throw new ChatError('provider');
+  }
+  return response;
+ }
+ throw new ChatError('provider');
+}
 async function answerChat(input,request=fetch){
  const {question,history}=input;
  if(process.env.GEMINI_API_KEY){
@@ -40,15 +71,14 @@ async function answerChat(input,request=fetch){
    else contents.push({role,parts:[{text}]});
   }
   if(contents[0]?.role==='model')contents.shift();
-  const r=await request('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+  const r=await geminiRequest('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
    body:JSON.stringify({systemInstruction:{parts:[{text:instruction}]},contents,generationConfig:{
     maxOutputTokens:2048,responseMimeType:'application/json',
     ...(/^gemini-[34]/.test(model)?{thinkingConfig:{thinkingLevel:'LOW'}}:{}),
     responseSchema:{type:'OBJECT',properties:{answer:{type:'STRING'},sourceId:{type:'STRING'}},required:['answer','sourceId']}
-   }}),signal:AbortSignal.timeout(25000)
-  });
-  if(!r.ok)throw Error('Gemini returned '+r.status);
+   }})
+  },request);
   const data=await r.json(),text=(data.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('');
   return parseAnswer(text);
  }
@@ -71,4 +101,4 @@ function makeLimiter(){
   entry.count++;limits.set(ip,entry);return entry.count<=12;
  };
 }
-module.exports={configured,validInput,answerChat,makeLimiter};
+module.exports={configured,validInput,answerChat,makeLimiter,chatErrorCode};
