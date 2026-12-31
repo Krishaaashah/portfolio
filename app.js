@@ -158,8 +158,19 @@ const chatHistory=[];
 function remember(q,a){chatHistory.push({role:"user",content:q},{role:"assistant",content:a});if(chatHistory.length>12)chatHistory.splice(0,chatHistory.length-12)}
 function openCat(){const greeting=$('#cat-greeting');if(greeting)greeting.hidden=true;panel.hidden=false;cat.setAttribute('aria-expanded','true');if(!log.children.length)say('Oh. A visitor. I’m Whisker, the museum cat. I can guide you through the portfolio.')}
 function closeCat(){panel.hidden=true;cat.setAttribute('aria-expanded','false');stopTour()}
-function say(text,user,href){
+function say(text,user,href,sections=[]){
  const b=document.createElement('div');b.className='bubble'+(user?' user':'');b.textContent=text;
+ if(!user&&Array.isArray(sections)&&sections.length){
+  b.classList.add('structured');
+  sections.slice(0,3).forEach(section=>{
+   if(!section||typeof section.title!=='string'||!Array.isArray(section.items))return;
+   const items=section.items.filter(item=>typeof item==='string'&&item.trim()).slice(0,4);if(!items.length)return;
+   const group=document.createElement('div');group.className='answer-section';
+   const title=document.createElement('strong');title.textContent=section.title;group.appendChild(title);
+   const list=document.createElement('ul');items.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.appendChild(li)});
+   group.appendChild(list);b.appendChild(group);
+  });
+ }
  if(href){const a=document.createElement('a');a.href=href;a.textContent=' Explore ↗';if(href.startsWith('http')){a.target='_blank';a.rel='noopener'}b.appendChild(a)}
  log.appendChild(b);log.scrollTop=log.scrollHeight;
 }
@@ -206,7 +217,10 @@ $('#chat-form').addEventListener('submit',async e=>{
    if(!r.ok){let code='connection';try{const detail=await r.json();if(['config','origin','rate','credentials','quota','model','configuration','timeout','provider','connection'].includes(detail.error))code=detail.error}catch{}throw new Error(code)}
    const out=await r.json();pending.remove();
    const source=typeof out.source==='string'&&(/^(#[a-z]+|https:\/\/(github\.com|ieeexplore\.ieee\.org|leetcode\.com)\/)/.test(out.source))?out.source:null;
-   say(out.answer,false,source);remember(q,out.answer);busy=false;return;
+   const sections=Array.isArray(out.sections)?out.sections:[];
+   say(out.answer,false,source,sections);
+   const context=[out.answer,...sections.map(s=>s.title+': '+s.items.join('; '))].join('\n');
+   remember(q,context);busy=false;return;
   }catch(err){
    pending.remove();
    const code=err.name==='TimeoutError'?'timeout':(['config','origin','rate','credentials','quota','model','configuration','timeout','provider','connection'].includes(err.message)?err.message:'connection');

@@ -27,3 +27,10 @@ dialog{max-width:min(900px,92vw);max-height:90vh;padding:12px;background:var(--p
   text-shadow:.006em .006em #efba77,.012em .012em #e3a561,.018em .018em #d79551,.024em .024em #c98545,.030em .030em #b87339,.036em .036em #a66331,.042em .042em #91532c,.048em .048em #78432a,.054em .054em #693d2b,.060em .064em #713b3570,.075em .085em .06em #5b26394d;
  }
 }
+.chat-log{height:min(340px,45vh);scrollbar-gutter:stable}
+.bubble.structured{white-space:normal}
+.answer-section{margin-top:9px}
+.answer-section strong{display:block;color:#234e50;font-size:13px;letter-spacing:.01em}
+.answer-section ul{margin:3px 0 0;padding-left:17px}
+.answer-section li{margin:3px 0;overflow-wrap:anywhere}
+.bubble.structured>a{display:block;margin-top:8px;font-size:13px;font-weight:600}
