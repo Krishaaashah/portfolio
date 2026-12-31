@@ -98,6 +98,15 @@
  </div>
  <button id="cat-button" class="cat-button" aria-expanded="false" aria-controls="whisker-panel" aria-label="Open Whisker"><img class="whisker-fallback" src="assets/whisker-illustration.svg" alt=""></button>
 </div>
-<dialog id="image-dialog"><button id="close-image" aria-label="Close image">×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
+<dialog id="image-dialog" aria-labelledby="dialog-caption">
+ <button id="close-image" aria-label="Close image">×</button>
+ <img id="dialog-image" alt=""><p id="dialog-caption"></p>
+ <nav id="patent-pages" aria-label="Patent pages" hidden>
+  <button id="patent-prev" type="button">← Previous</button>
+  <span id="patent-page-count" aria-live="polite"></span>
+  <button id="patent-next" type="button">Next →</button>
+  <a href="assets/patent-publication.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+ </nav>
+</dialog>
 <noscript><p>Enable JavaScript to explore the shelves and interactive sections.</p></noscript>
 </body></html>

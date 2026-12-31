@@ -10,7 +10,7 @@ $('#exhibit-tabs').innerHTML=shelves.map((s,i)=>'<button class="bookcase" data-e
 function selectExhibit(i){
  $$('.bookcase').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  let body='',art=objectArt(i);
- if(i===0)body='<h3>Fraudulent transaction detection</h3><p>My patent application was published on 12 December 2025.</p><button class="panel-action image-open" data-image="assets/patent-journal.png" data-caption="Official Journal of the Patent Office, issue 50/2025">View journal cover ↗</button>';
+ if(i===0)body='<h3>Fraudulent transaction detection</h3><p>My patent application was published on 12 December 2025.</p><button class="panel-action image-open" data-patent data-image="assets/patent-journal.png" data-caption="Official Journal of the Patent Office, issue 50/2025">View publication pages ↗</button>';
  if(i===1)body='<h3>Leveraging Machine and Deep Learning to Uncover Fraud in Financial Transactions</h3><p>I co-authored this paper for IEEE AISTS 2025.</p>'+external('https://ieeexplore.ieee.org/document/11233148','Read paper');
  if(i===2)body='<h3>LeetCode</h3><p>I practice coding and problem solving here.</p>'+external('https://leetcode.com/u/Krisha_shahh/','Open profile');
  if(i===3){
@@ -22,7 +22,35 @@ function selectExhibit(i){
 }
 $('#exhibit-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-exhibit]');if(b)selectExhibit(Number(b.dataset.exhibit))});selectExhibit(0);
 const dialog=$('#image-dialog');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(!b)return;$('#dialog-image').src=b.dataset.image;$('#dialog-image').alt=b.dataset.caption;$('#dialog-caption').textContent=b.dataset.caption;dialog.showModal()});
+const patentPages=[
+ ['assets/patent-journal.png','Official Journal of the Patent Office, issue 50/2025'],
+ ['assets/patent-application-page.png','Patent application publication 202521114764 A']
+];
+let patentPage=-1;
+function showImage(src,caption){
+ $('#dialog-image').src=src;$('#dialog-image').alt=caption;$('#dialog-caption').textContent=caption;
+}
+function showPatentPage(i){
+ patentPage=Math.max(0,Math.min(patentPages.length-1,i));
+ showImage(...patentPages[patentPage]);
+ $('#patent-page-count').textContent='Page '+(patentPage+1)+' of '+patentPages.length;
+ $('#patent-prev').disabled=patentPage===0;
+ $('#patent-next').disabled=patentPage===patentPages.length-1;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-image]');if(!b)return;
+ const patent=b.hasAttribute('data-patent');$('#patent-pages').hidden=!patent;patentPage=-1;
+ if(patent)showPatentPage(0);else showImage(b.dataset.image,b.dataset.caption);
+ dialog.showModal();
+});
+$('#patent-prev').addEventListener('click',()=>showPatentPage(patentPage-1));
+$('#patent-next').addEventListener('click',()=>showPatentPage(patentPage+1));
+dialog.addEventListener('keydown',e=>{
+ if(patentPage<0)return;
+ if(e.key==='ArrowLeft'){e.preventDefault();showPatentPage(patentPage-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();showPatentPage(patentPage+1)}
+});
+dialog.addEventListener('close',()=>{patentPage=-1});
 $('#close-image').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 // Original engraved project plates.
 const poster=GalleryArt.poster;
@@ -127,7 +155,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 const panel=$('#whisker-panel'),cat=$('#cat-button'),log=$('#chat-log');
 let tourIndex=-1, online=false, busy=false;
 const chatHistory=[];
-function remember(q,a){chatHistory.push({role:"user",content:q},{role:"assistant",content:a});if(chatHistory.length>8)chatHistory.splice(0,chatHistory.length-8)}
+function remember(q,a){chatHistory.push({role:"user",content:q},{role:"assistant",content:a});if(chatHistory.length>12)chatHistory.splice(0,chatHistory.length-12)}
 function openCat(){const greeting=$('#cat-greeting');if(greeting)greeting.hidden=true;panel.hidden=false;cat.setAttribute('aria-expanded','true');if(!log.children.length)say('Oh. A visitor. I’m Whisker, the museum cat. I can guide you through the portfolio.')}
 function closeCat(){panel.hidden=true;cat.setAttribute('aria-expanded','false');stopTour()}
 function say(text,user,href){
@@ -169,7 +197,14 @@ if(location.protocol==='http:'||location.protocol==='https:')fetch('/api/status'
 $('#chat-form').addEventListener('submit',async e=>{
  e.preventDefault();const input=$('#chat-input'),q=input.value.trim();if(!q||busy)return;input.value='';say(q,true);busy=true;
  if(online){
-  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:chatHistory})});if(!r.ok)throw new Error();const out=await r.json();say(out.answer);remember(q,out.answer);busy=false;return}catch(err){say('Live chat is unavailable. I’ll check the portfolio notes.')}
+  const pending=document.createElement('div');pending.className='bubble thinking';pending.textContent='Whisker is thinking…';log.appendChild(pending);log.scrollTop=log.scrollHeight;
+  try{
+   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:chatHistory})});
+   if(!r.ok)throw new Error(r.status===429?'rate':'unavailable');
+   const out=await r.json();pending.remove();
+   const source=typeof out.source==='string'&&(/^(#[a-z]+|https:\/\/(github\.com|ieeexplore\.ieee\.org|leetcode\.com)\/)/.test(out.source))?out.source:null;
+   say(out.answer,false,source);remember(q,out.answer);busy=false;return;
+  }catch(err){pending.remove();say(err.message==='rate'?'I’ve hit the chat limit. Please try again in a minute.':'Live chat is unavailable. I’ll check the portfolio notes.')}
  }
  const answer=localAnswer(q);say(answer[0],false,answer[1]);remember(q,answer[0]);busy=false;
 });
